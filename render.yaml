@@ -1,0 +1,30 @@
+# Bếp Macro — Render Blueprint
+# Create via: Render Dashboard → New → Blueprint → connect this repo.
+# The server is an Express monolith: it serves the API and the built
+# frontend (dist/) in production mode (NODE_ENV=production).
+services:
+  - type: web
+    name: bep-macro
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: AI_DAILY_LIMIT_ACCOUNT
+        value: "10"
+      - key: AI_DAILY_LIMIT_GUEST
+        value: "3"
+      # Set later in the Render dashboard when available:
+      # - APP_URL: the service URL (https://bep-macro.onrender.com) or custom domain
+      # - GEMINI_API_KEY: only when re-enabling the AI features (Admin Settings toggle)
+      # - RESEND_API_KEY, EMAIL_FROM, ADMIN_FEEDBACK_EMAIL: transactional email
+      # - VITE_SENTRY_DSN, SENTRY_DSN, VITE_GA_MEASUREMENT_ID: monitoring/analytics
+      #   (VITE_* values must be present BEFORE the build runs to take effect)
