@@ -1,0 +1,620 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal nutrition profile, BMR/TDEE metrics, diet/allergy filters, macro targets, and streak state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "age": {
+          "type": "number"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "athlete"]
+        },
+        "goal": {
+          "type": "string",
+          "enum": ["cut", "maintain", "bulk"]
+        },
+        "proteinPerKg": {
+          "type": "number"
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "isPregnantOrNursing": {
+          "type": "boolean"
+        },
+        "hasChronicCondition": {
+          "type": "boolean"
+        },
+        "healthWarningAcknowledged": {
+          "type": "boolean"
+        },
+        "termsAcceptedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bodyPhotoConsentAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dietPreferences": {
+          "type": "array"
+        },
+        "allergies": {
+          "type": "array"
+        },
+        "dislikedFoods": {
+          "type": "array"
+        },
+        "bmr": {
+          "type": "number"
+        },
+        "tdee": {
+          "type": "number"
+        },
+        "targetCalories": {
+          "type": "number"
+        },
+        "targetProtein": {
+          "type": "number"
+        },
+        "targetCarbs": {
+          "type": "number"
+        },
+        "targetFat": {
+          "type": "number"
+        },
+        "waterTargetMl": {
+          "type": "number"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "streakCount": {
+          "type": "number"
+        },
+        "lastLoggedDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "gender",
+        "age",
+        "heightCm",
+        "weightKg",
+        "activityLevel",
+        "goal",
+        "proteinPerKg",
+        "isPregnantOrNursing",
+        "bmr",
+        "tdee",
+        "targetCalories",
+        "targetProtein",
+        "targetCarbs",
+        "targetFat",
+        "waterTargetMl",
+        "onboardingCompleted",
+        "streakCount",
+        "lastLoggedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily nutrition, water intake, weight measurement, logged meals, and workouts for a single date.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "waterMl": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "meals": {
+          "type": "array"
+        },
+        "workouts": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "dateKey", "waterMl", "meals", "updatedAt"]
+    },
+    "DailyMealPlan": {
+      "title": "DailyMealPlan",
+      "description": "Auto-scaled 4-meal Vietnamese daily menu plan and shopping checklist state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "slots": {
+          "type": "array"
+        },
+        "shoppingChecked": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "dateKey", "slots", "shoppingChecked", "updatedAt"]
+    },
+    "WeeklyMealPlan": {
+      "title": "WeeklyMealPlan",
+      "description": "7-day meal plan schedule and weekly aggregated shopping checklist state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "days": {
+          "type": "array"
+        },
+        "shoppingChecked": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "weekKey", "days", "shoppingChecked", "updatedAt"]
+    },
+    "BodyProgressEntry": {
+      "title": "BodyProgressEntry",
+      "description": "Private-by-default body measurements (waist, chest, belly, hips, arm, thigh), weight, and progress photo metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "waistCm": {
+          "type": "number"
+        },
+        "chestCm": {
+          "type": "number"
+        },
+        "bellyCm": {
+          "type": "number"
+        },
+        "hipsCm": {
+          "type": "number"
+        },
+        "armCm": {
+          "type": "number"
+        },
+        "thighCm": {
+          "type": "number"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "photoPath": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "id", "dateKey", "isPrivate", "createdAt", "updatedAt"]
+    },
+    "ReminderSettings": {
+      "title": "ReminderSettings",
+      "description": "Web Push schedule settings and future Zalo OA/ZNS preferences per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "settingId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pushEnabled": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array"
+        },
+        "waterStartHour": {
+          "type": "number"
+        },
+        "waterEndHour": {
+          "type": "number"
+        },
+        "waterIntervalHours": {
+          "type": "number"
+        },
+        "zaloOaEnabled": {
+          "type": "boolean"
+        },
+        "zaloPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "zaloUserId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "settingId",
+        "pushEnabled",
+        "items",
+        "waterStartHour",
+        "waterEndHour",
+        "waterIntervalHours",
+        "zaloOaEnabled",
+        "updatedAt"
+      ]
+    },
+    "FoodCatalogItem": {
+      "title": "FoodCatalogItem",
+      "description": "Shared Vietnamese food catalog entry managed by admins and editors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "shortDesc": { "type": "string", "maxLength": 300 },
+        "servingLabel": { "type": "string", "maxLength": 80 },
+        "servingGrams": { "type": "number" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "source": { "type": "string", "maxLength": 100 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "estimated"] },
+        "hidden": { "type": "boolean" },
+        "mealTypes": { "type": "array" },
+        "tags": { "type": "array" },
+        "dietFlags": { "type": "array" },
+        "allergens": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "recipeSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "servingLabel",
+        "servingGrams",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "hidden",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FoodReport": {
+      "title": "FoodReport",
+      "description": "User-submitted inaccurate nutrition value report for admin review queue.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "reporterEmail": { "type": "string", "maxLength": 150 },
+        "reporterType": { "type": "string", "enum": ["account", "guest"] },
+        "foodId": { "type": "string", "maxLength": 128 },
+        "foodName": { "type": "string", "maxLength": 140 },
+        "currentSnapshot": { "type": "object" },
+        "reason": { "type": "string", "maxLength": 600 },
+        "suggestedCorrection": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "rejected"] },
+        "resolutionNote": { "type": "string", "maxLength": 400 },
+        "resolvedByEmail": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "reporterUid",
+        "foodId",
+        "foodName",
+        "reason",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Append-only immutable audit log for every admin/editor mutation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 150 },
+        "actorRole": { "type": "string", "enum": ["admin", "editor"] },
+        "action": { "type": "string", "maxLength": 60 },
+        "targetType": { "type": "string", "enum": ["food", "food_report", "feedback", "user", "config"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "actorUid",
+        "actorEmail",
+        "actorRole",
+        "action",
+        "targetType",
+        "targetId",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "PublicAppConfig": {
+      "title": "PublicAppConfig",
+      "description": "Publicly readable Landing CMS content, active announcement banners, deleted built-in food tombstones, and AI availability flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "aiEnabled": { "type": "boolean" },
+        "aiDisabledMessage": { "type": "string", "maxLength": 300 },
+        "announcements": { "type": "array" },
+        "landingCms": { "type": "object" },
+        "deletedFoodIds": { "type": "array" },
+        "updatedByEmail": { "type": "string", "maxLength": 150 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "aiEnabled",
+        "aiDisabledMessage",
+        "announcements",
+        "landingCms",
+        "updatedAt"
+      ]
+    },
+    "AISettingsConfig": {
+      "title": "AISettingsConfig",
+      "description": "Admin-only AI quota and rate-limit runtime configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "aiEnabled": { "type": "boolean" },
+        "aiDisabledMessage": { "type": "string", "maxLength": 300 },
+        "dailyLimitAccount": { "type": "number" },
+        "dailyLimitGuest": { "type": "number" },
+        "minCooldownMs": { "type": "number" },
+        "burstMaxRequests": { "type": "number" },
+        "updatedByEmail": { "type": "string", "maxLength": 150 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "aiEnabled",
+        "aiDisabledMessage",
+        "dailyLimitAccount",
+        "dailyLimitGuest",
+        "minCooldownMs",
+        "burstMaxRequests",
+        "updatedAt"
+      ]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "User-submitted feedback and bug report triaged by admins and editors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "actorKey": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["bug", "feature", "food_data", "other"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "contactEmail": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["new", "in_progress", "done"] },
+        "assigneeEmail": { "type": "string", "maxLength": 150 },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "repliedAt": { "type": "string", "maxLength": 40 },
+        "replySummary": { "type": "string", "maxLength": 500 },
+        "diagnostics": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "reporterUid",
+        "actorKey",
+        "category",
+        "title",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Non-sensitive account operational metadata for admin user support (excludes health metrics and meal logs).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 150 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "locked"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "maxLength": 40 },
+        "deletionRequestedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "status",
+        "onboardingCompleted",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user nutrition profile, diet preferences, allergies, and targets (strictly owner-only)."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily logged meals, workouts, water intake, and weight (strictly owner-only; admins denied)."
+    },
+    "/users/{userId}/mealPlans/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyMealPlan" },
+      "description": "Generated 4-meal daily plan and checked shopping list items (strictly owner-only; admins denied)."
+    },
+    "/users/{userId}/weeklyPlans/{weekKey}": {
+      "schema": { "$ref": "#/entities/WeeklyMealPlan" },
+      "description": "Generated 7-day weekly meal plan and checked weekly shopping list items (strictly owner-only; admins denied)."
+    },
+    "/users/{userId}/bodyProgress/{entryId}": {
+      "schema": { "$ref": "#/entities/BodyProgressEntry" },
+      "description": "Private-by-default body progress photos and circumference measurements (strictly owner-only; admins explicitly denied)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ReminderSettings" },
+      "description": "User reminder schedule and Zalo OA/ZNS integration preferences (strictly owner-only)."
+    },
+    "/foods/{foodId}": {
+      "schema": { "$ref": "#/entities/FoodCatalogItem" },
+      "description": "Shared Vietnamese food database managed exclusively by admin/editor custom claims."
+    },
+    "/foodReports/{reportId}": {
+      "schema": { "$ref": "#/entities/FoodReport" },
+      "description": "User-submitted nutrition inaccuracy reports triaged by admin/editor custom claims."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable, append-only audit trail recording every admin/editor operation."
+    },
+    "/appConfig/public": {
+      "schema": { "$ref": "#/entities/PublicAppConfig" },
+      "description": "Public Landing CMS, announcements, and public AI availability state (writable strictly by admins)."
+    },
+    "/appConfig/aiSettings": {
+      "schema": { "$ref": "#/entities/AISettingsConfig" },
+      "description": "Admin-only AI rate limit and quota settings."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "User feedback and bug reports triaged by admins and editors."
+    },
+    "/userDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Non-sensitive account support directory (lock/status/onboarding flag, no health PII)."
+    }
+  }
+}

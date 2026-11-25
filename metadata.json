@@ -1,0 +1,8 @@
+{
+  "name": "Bếp Macro",
+  "description": "Thực đơn món Việt và nhật ký dinh dưỡng cho người tập gym, chơi thể thao và người ăn kiêng tại Việt Nam.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

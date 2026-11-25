@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Từ chối toàn bộ truy cập mặc định nếu không khớp rule bên dưới
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Ảnh tiến độ cơ thể riêng tư:
+    // - Chỉ chủ tài khoản đã đăng nhập & xác minh email mới được đọc, tải lên, xóa
+    // - Chỉ chấp nhận định dạng JPEG, PNG, WebP
+    // - Kích thước tối đa 2 MB (2 * 1024 * 1024 bytes)
+    match /progress_photos/{userId}/{fileName} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId;
+
+      allow create, update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId
+        && request.resource != null
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+
+      allow delete: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId;
+    }
+  }
+}
