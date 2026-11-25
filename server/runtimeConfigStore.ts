@@ -31,7 +31,9 @@ function ensureDataDir(): void {
 function getDefaultSystemConfig(): PersistedSystemConfig {
   return {
     ai: {
-      aiEnabled: true,
+      // AI (Gemini) is OFF by default for launch (owner decision 2026-11-25);
+      // an admin can re-enable it from Admin Settings once a GEMINI_API_KEY is configured.
+      aiEnabled: false,
       aiDisabledMessage:
         'Tính năng AI đang tạm nghỉ để bảo trì. Bạn vẫn có thể chọn món từ thư viện hoặc nhập tay miễn phí.',
       dailyLimitAccount: AI_LIMITS.dailyLimitAccount,

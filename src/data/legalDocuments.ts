@@ -13,12 +13,12 @@ export type LegalDocumentId = 'privacy' | 'terms';
 
 export const OPERATOR_INFO = {
   brandName: 'Bếp Macro',
-  operatorName: '[ĐIỀN TÊN ĐƠN VỊ VẬN HÀNH]',
-  operatorAddress: '[ĐIỀN ĐỊA CHỈ LIÊN HỆ]',
-  contactEmail: '[ĐIỀN EMAIL LIÊN HỆ]',
-  lastUpdated: 'Cập nhật bản nháp: 2026',
+  operatorName: 'Ban quản trị Bếp Macro',
+  operatorAddress: 'Thành phố Hồ Chí Minh, Việt Nam',
+  contactEmail: 'vanquyen607@gmail.com',
+  lastUpdated: 'Cập nhật: 25/11/2026',
   draftNotice:
-    'Lưu ý: Đây là văn bản nháp phục vụ giai đoạn chuẩn bị ra mắt, cần được người có chuyên môn pháp lý (luật sư / chuyên viên tuân thủ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP) rà soát và thay thế thông tin đơn vị vận hành trước khi sử dụng chính thức.',
+    'Lưu ý: Văn bản này có hiệu lực từ ngày công bố trên ứng dụng. Đơn vị vận hành sẽ thông báo khi có thay đổi nội dung; người dùng nên đọc lại định kỳ. Khuyến nghị rà soát bởi chuyên viên pháp lý về bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP) khi mở rộng quy mô dịch vụ.',
 } as const;
 
 export interface LegalSection {
