@@ -193,7 +193,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen text-[#14213D] dark:text-slate-100 transition-colors duration-700 ${toneBgClass}`}
+        className={`min-h-screen overflow-x-clip text-[#14213D] dark:text-slate-100 transition-colors duration-700 ${toneBgClass}`}
       >
         <CursorFollower />
 

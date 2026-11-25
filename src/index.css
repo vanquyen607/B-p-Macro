@@ -10,12 +10,20 @@
   html {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    /* Chặn cuộn ngang: chỉ đặt overflow-x trên body là KHÔNG đủ trên
+       Safari iOS — trang vẫn trượt ngang được khi có phần tử tràn
+       (dải marquee w-max, thẻ gallery...). Phải khóa cả ở html, dùng
+       clip (không tạo scroll container, chặn cả cuộn quán tính) với
+       hidden làm fallback cho trình duyệt cũ. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F3F5F9;
     color: #14213D;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .dark body {
