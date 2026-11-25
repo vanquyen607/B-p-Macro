@@ -1986,7 +1986,11 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('/{*splat}', (_req, res) => {
+    // Express 4 wildcard: the SPA fallback must catch every client-side
+    // route (/privacy, /terms, /sources, ...) and serve index.html.
+    // (The previous '/{*splat}' pattern is Express 5 syntax and never
+    // matched under Express 4, so deep links returned "Cannot GET".)
+    app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
