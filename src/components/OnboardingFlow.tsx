@@ -73,6 +73,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   const [weightKg, setWeightKg] = useState<number>(
     prefillDraft?.weightKg || initialProfile?.weightKg || 68
   );
+  // Raw text mirrors for the height/weight inputs: a number-state controlled
+  // input snaps back to a fallback value the moment it is emptied, so the user
+  // can never clear the field to retype. Keep the typed text as-is and only
+  // push parsed numbers into heightCm/weightKg while the text is valid.
+  const [heightText, setHeightText] = useState<string>(String(heightCm));
+  const [weightText, setWeightText] = useState<string>(String(weightKg));
   const [activityLevel, setActivityLevel] = useState<ActivityLevel>(
     prefillDraft?.activityLevel || initialProfile?.activityLevel || 'moderate'
   );
@@ -308,11 +314,26 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 </label>
                 <input
                   type="number"
+                  inputMode="numeric"
                   min={100}
                   max={250}
                   required
-                  value={heightCm}
-                  onChange={(e) => setHeightCm(Number(e.target.value) || 165)}
+                  value={heightText}
+                  onChange={(e) => {
+                    setHeightText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) {
+                      setHeightCm(n);
+                    }
+                  }}
+                  onBlur={() => {
+                    const n = Number(heightText);
+                    setHeightText(
+                      heightText.trim() !== '' && Number.isFinite(n)
+                        ? String(n)
+                        : String(heightCm)
+                    );
+                  }}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 text-base font-display font-bold tabular-nums text-[#14213D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]"
                 />
               </div>
@@ -322,12 +343,27 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 </label>
                 <input
                   type="number"
+                  inputMode="decimal"
                   step="0.1"
                   min={30}
                   max={250}
                   required
-                  value={weightKg}
-                  onChange={(e) => setWeightKg(Number(e.target.value) || 60)}
+                  value={weightText}
+                  onChange={(e) => {
+                    setWeightText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) {
+                      setWeightKg(n);
+                    }
+                  }}
+                  onBlur={() => {
+                    const n = Number(weightText);
+                    setWeightText(
+                      weightText.trim() !== '' && Number.isFinite(n)
+                        ? String(n)
+                        : String(weightKg)
+                    );
+                  }}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 text-base font-display font-bold tabular-nums text-[#14213D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]"
                 />
               </div>

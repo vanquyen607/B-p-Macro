@@ -41,6 +41,7 @@ import {
 } from '../services/dataSync';
 import { syncPublicConfig, usePublicConfig } from '../services/publicConfig';
 import { FoodThumbnail } from './FoodThumbnail';
+import { NumericTextInput } from './NumericTextInput';
 import { BarcodeScannerPanel } from './BarcodeScannerPanel';
 
 export type AddFoodMode =
@@ -114,6 +115,13 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
   const [gramsInput, setGramsInput] = useState<number>(
     () => getCatalogFoods()[0]?.servingGrams || 300
   );
+  // Raw text mirrors so the number fields can be cleared and retyped freely
+  // (a number-state controlled input snaps back the moment it is emptied).
+  const [gramsText, setGramsText] = useState<string>(String(gramsInput));
+  const applyGrams = (g: number) => {
+    setGramsInput(g);
+    setGramsText(String(g));
+  };
 
   // AI text lookup & Custom state
   const [aiQuota, setAiQuota] = useState<AIQuotaStatus | null>(null);
@@ -162,6 +170,11 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
   );
   const [intensity, setIntensity] = useState<WorkoutIntensity>('moderate');
   const [durationMin, setDurationMin] = useState<number>(45);
+  const [durationText, setDurationText] = useState<string>(String(45));
+  const applyDuration = (m: number) => {
+    setDurationMin(m);
+    setDurationText(String(m));
+  };
 
   const [savedNotice, setSavedNotice] = useState('');
 
@@ -205,7 +218,7 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
 
   const handleSelectFood = (food: VietnameseFood) => {
     setSelectedFood(food);
-    setGramsInput(food.servingGrams);
+    applyGrams(food.servingGrams);
     setShowSuggestions(false);
   };
 
@@ -637,13 +650,26 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                   <div className="relative">
                     <input
                       type="number"
+                      inputMode="numeric"
                       min={20}
                       max={2000}
                       step={10}
-                      value={gramsInput}
-                      onChange={(e) =>
-                        setGramsInput(Math.max(10, Number(e.target.value) || 0))
-                      }
+                      value={gramsText}
+                      onChange={(e) => {
+                        setGramsText(e.target.value);
+                        const n = Number(e.target.value);
+                        if (e.target.value.trim() !== '' && Number.isFinite(n)) {
+                          setGramsInput(n);
+                        }
+                      }}
+                      onBlur={() => {
+                        const n = Number(gramsText);
+                        if (gramsText.trim() !== '' && Number.isFinite(n)) {
+                          applyGrams(Math.max(10, Math.min(2000, n)));
+                        } else {
+                          setGramsText(String(gramsInput));
+                        }
+                      }}
                       aria-label="Khối lượng gam"
                       className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3.5 pr-12 font-display text-2xl font-bold tabular-nums text-[#14213D] dark:text-white"
                     />
@@ -656,7 +682,7 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                       <button
                         key={g}
                         type="button"
-                        onClick={() => setGramsInput(g)}
+                        onClick={() => applyGrams(g)}
                         className="flex-1 min-h-[34px] rounded-lg bg-[#F3F5F9] dark:bg-slate-800 text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300"
                       >
                         {g}g
@@ -893,12 +919,11 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                     <label className="block text-xs font-semibold text-[#FF4D3D] mb-1">
                       Calo (kcal)
                     </label>
-                    <input
-                      type="number"
+                    <NumericTextInput
                       min={0}
                       max={5000}
                       value={photoEditCal}
-                      onChange={(e) => setPhotoEditCal(Number(e.target.value))}
+                      onCommit={setPhotoEditCal}
                       className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                     />
                   </div>
@@ -906,12 +931,12 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                     <label className="block text-xs font-semibold text-[#2F6BFF] mb-1">
                       Đạm (g)
                     </label>
-                    <input
-                      type="number"
+                    <NumericTextInput
                       min={0}
                       max={400}
+                      decimal
                       value={photoEditPro}
-                      onChange={(e) => setPhotoEditPro(Number(e.target.value))}
+                      onCommit={setPhotoEditPro}
                       className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                     />
                   </div>
@@ -919,12 +944,12 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                     <label className="block text-xs font-semibold text-[#FFA400] mb-1">
                       Tinh bột (g)
                     </label>
-                    <input
-                      type="number"
+                    <NumericTextInput
                       min={0}
                       max={600}
+                      decimal
                       value={photoEditCarb}
-                      onChange={(e) => setPhotoEditCarb(Number(e.target.value))}
+                      onCommit={setPhotoEditCarb}
                       className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                     />
                   </div>
@@ -932,12 +957,12 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                     <label className="block text-xs font-semibold text-[#19B37A] mb-1">
                       Chất béo (g)
                     </label>
-                    <input
-                      type="number"
+                    <NumericTextInput
                       min={0}
                       max={300}
+                      decimal
                       value={photoEditFat}
-                      onChange={(e) => setPhotoEditFat(Number(e.target.value))}
+                      onCommit={setPhotoEditFat}
                       className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                     />
                   </div>
@@ -1114,13 +1139,12 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                 <label className="block text-xs font-semibold text-[#FF4D3D] mb-1">
                   Calo (kcal)
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={4000}
                   required
                   value={customCal}
-                  onChange={(e) => setCustomCal(Number(e.target.value))}
+                  onCommit={setCustomCal}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums text-[#14213D] dark:text-white"
                 />
               </div>
@@ -1128,13 +1152,13 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                 <label className="block text-xs font-semibold text-[#2F6BFF] mb-1">
                   Đạm (g)
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={400}
                   required
+                  decimal
                   value={customProtein}
-                  onChange={(e) => setCustomProtein(Number(e.target.value))}
+                  onCommit={setCustomProtein}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums text-[#14213D] dark:text-white"
                 />
               </div>
@@ -1142,13 +1166,13 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                 <label className="block text-xs font-semibold text-[#FFA400] mb-1">
                   Tinh bột (g)
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={600}
                   required
+                  decimal
                   value={customCarbs}
-                  onChange={(e) => setCustomCarbs(Number(e.target.value))}
+                  onCommit={setCustomCarbs}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums text-[#14213D] dark:text-white"
                 />
               </div>
@@ -1156,13 +1180,13 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                 <label className="block text-xs font-semibold text-[#19B37A] mb-1">
                   Chất béo (g)
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={300}
                   required
+                  decimal
                   value={customFat}
-                  onChange={(e) => setCustomFat(Number(e.target.value))}
+                  onCommit={setCustomFat}
                   className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums text-[#14213D] dark:text-white"
                 />
               </div>
@@ -1254,7 +1278,7 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
                   <button
                     key={m}
                     type="button"
-                    onClick={() => setDurationMin(m)}
+                    onClick={() => applyDuration(m)}
                     className={`flex-1 min-h-[38px] rounded-lg text-xs font-semibold tabular-nums ${
                       durationMin === m
                         ? 'bg-[#2F6BFF] text-white'
@@ -1267,14 +1291,25 @@ export const AddFoodView: React.FC<AddFoodViewProps> = ({
               </div>
               <input
                 type="number"
+                inputMode="numeric"
                 min={5}
                 max={360}
-                value={durationMin}
-                onChange={(e) =>
-                  setDurationMin(
-                    Math.max(5, Math.min(360, Number(e.target.value) || 30))
-                  )
-                }
+                value={durationText}
+                onChange={(e) => {
+                  setDurationText(e.target.value);
+                  const n = Number(e.target.value);
+                  if (e.target.value.trim() !== '' && Number.isFinite(n)) {
+                    setDurationMin(n);
+                  }
+                }}
+                onBlur={() => {
+                  const n = Number(durationText);
+                  if (durationText.trim() !== '' && Number.isFinite(n)) {
+                    applyDuration(Math.max(5, Math.min(360, n)));
+                  } else {
+                    setDurationText(String(durationMin));
+                  }
+                }}
                 className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3.5 font-display text-xl font-bold tabular-nums text-[#14213D] dark:text-white"
               />
             </div>

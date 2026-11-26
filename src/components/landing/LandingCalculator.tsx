@@ -64,6 +64,11 @@ export const LandingCalculator: React.FC<LandingCalculatorProps> = ({
   const [age, setAge] = useState<number>(26);
   const [heightCm, setHeightCm] = useState<number>(172);
   const [weightKg, setWeightKg] = useState<number>(68);
+  // Raw text mirrors so the number fields can be cleared and retyped freely
+  // (a number-state controlled input snaps back the moment it is emptied).
+  const [ageText, setAgeText] = useState<string>(String(age));
+  const [heightText, setHeightText] = useState<string>(String(heightCm));
+  const [weightText, setWeightText] = useState<string>(String(weightKg));
   const [activityLevel, setActivityLevel] =
     useState<ActivityLevel>('moderate');
   const [goal, setGoal] = useState<GoalType>('cut');
@@ -212,10 +217,19 @@ export const LandingCalculator: React.FC<LandingCalculatorProps> = ({
                   <input
                     id="calc-age"
                     type="number"
+                    inputMode="numeric"
                     min={14}
                     max={90}
-                    value={age}
-                    onChange={(e) => setAge(Number(e.target.value))}
+                    value={ageText}
+                    onChange={(e) => {
+                      setAgeText(e.target.value);
+                      const n = Number(e.target.value);
+                      if (e.target.value.trim() !== '' && Number.isFinite(n)) setAge(n);
+                    }}
+                    onBlur={() => {
+                      const n = Number(ageText);
+                      setAgeText(ageText.trim() !== '' && Number.isFinite(n) ? String(n) : String(age));
+                    }}
                     className={inputBaseClass}
                   />
                 </div>
@@ -229,10 +243,19 @@ export const LandingCalculator: React.FC<LandingCalculatorProps> = ({
                   <input
                     id="calc-height"
                     type="number"
+                    inputMode="numeric"
                     min={120}
                     max={230}
-                    value={heightCm}
-                    onChange={(e) => setHeightCm(Number(e.target.value))}
+                    value={heightText}
+                    onChange={(e) => {
+                      setHeightText(e.target.value);
+                      const n = Number(e.target.value);
+                      if (e.target.value.trim() !== '' && Number.isFinite(n)) setHeightCm(n);
+                    }}
+                    onBlur={() => {
+                      const n = Number(heightText);
+                      setHeightText(heightText.trim() !== '' && Number.isFinite(n) ? String(n) : String(heightCm));
+                    }}
                     className={inputBaseClass}
                   />
                 </div>
@@ -246,11 +269,20 @@ export const LandingCalculator: React.FC<LandingCalculatorProps> = ({
                   <input
                     id="calc-weight"
                     type="number"
+                    inputMode="decimal"
                     step="0.5"
                     min={35}
                     max={220}
-                    value={weightKg}
-                    onChange={(e) => setWeightKg(Number(e.target.value))}
+                    value={weightText}
+                    onChange={(e) => {
+                      setWeightText(e.target.value);
+                      const n = Number(e.target.value);
+                      if (e.target.value.trim() !== '' && Number.isFinite(n)) setWeightKg(n);
+                    }}
+                    onBlur={() => {
+                      const n = Number(weightText);
+                      setWeightText(weightText.trim() !== '' && Number.isFinite(n) ? String(n) : String(weightKg));
+                    }}
                     className={inputBaseClass}
                   />
                 </div>

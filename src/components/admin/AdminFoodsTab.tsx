@@ -34,6 +34,7 @@ import {
   VietnameseFood,
 } from '../../types/nutrition';
 import { FoodThumbnail } from '../FoodThumbnail';
+import { NumericTextInput } from '../NumericTextInput';
 
 interface AdminFoodsTabProps {
   user: User;
@@ -829,15 +830,12 @@ export const AdminFoodsTab: React.FC<AdminFoodsTabProps> = ({
                 <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
                   Gam (g) *
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={10}
                   max={3000}
                   required
                   value={draft.servingGrams ?? 0}
-                  onChange={(e) =>
-                    setDraft({ ...draft, servingGrams: Number(e.target.value) })
-                  }
+                  onCommit={(n) => setDraft({ ...draft, servingGrams: n })}
                   className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 font-display text-lg font-bold tabular-nums"
                 />
               </div>
@@ -845,15 +843,12 @@ export const AdminFoodsTab: React.FC<AdminFoodsTabProps> = ({
                 <label className="block text-xs font-semibold text-[#FF4D3D] mb-1">
                   Calo *
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={5000}
                   required
                   value={draft.calories ?? 0}
-                  onChange={(e) =>
-                    setDraft({ ...draft, calories: Number(e.target.value) })
-                  }
+                  onCommit={(n) => setDraft({ ...draft, calories: n })}
                   className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 font-display text-lg font-bold tabular-nums"
                 />
               </div>
@@ -861,15 +856,13 @@ export const AdminFoodsTab: React.FC<AdminFoodsTabProps> = ({
                 <label className="block text-xs font-semibold text-[#2F6BFF] mb-1">
                   Đạm (g) *
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={400}
                   required
+                  decimal
                   value={draft.protein ?? 0}
-                  onChange={(e) =>
-                    setDraft({ ...draft, protein: Number(e.target.value) })
-                  }
+                  onCommit={(n) => setDraft({ ...draft, protein: n })}
                   className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 font-display text-lg font-bold tabular-nums"
                 />
               </div>
@@ -877,15 +870,13 @@ export const AdminFoodsTab: React.FC<AdminFoodsTabProps> = ({
                 <label className="block text-xs font-semibold text-[#FFA400] mb-1">
                   Bột (g) *
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={500}
                   required
+                  decimal
                   value={draft.carbs ?? 0}
-                  onChange={(e) =>
-                    setDraft({ ...draft, carbs: Number(e.target.value) })
-                  }
+                  onCommit={(n) => setDraft({ ...draft, carbs: n })}
                   className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 font-display text-lg font-bold tabular-nums"
                 />
               </div>
@@ -893,15 +884,13 @@ export const AdminFoodsTab: React.FC<AdminFoodsTabProps> = ({
                 <label className="block text-xs font-semibold text-[#19B37A] mb-1">
                   Béo (g) *
                 </label>
-                <input
-                  type="number"
+                <NumericTextInput
                   min={0}
                   max={300}
                   required
+                  decimal
                   value={draft.fat ?? 0}
-                  onChange={(e) =>
-                    setDraft({ ...draft, fat: Number(e.target.value) })
-                  }
+                  onCommit={(n) => setDraft({ ...draft, fat: n })}
                   className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 font-display text-lg font-bold tabular-nums"
                 />
               </div>

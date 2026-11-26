@@ -17,6 +17,7 @@ import {
 } from '../../services/adminApi';
 import { syncPublicConfig } from '../../services/publicConfig';
 import { LandingCmsContent } from '../../types/nutrition';
+import { NumericTextInput } from '../NumericTextInput';
 
 interface AdminLandingCmsTabProps {
   user: User;
@@ -341,17 +342,13 @@ export const AdminLandingCmsTab: React.FC<AdminLandingCmsTabProps> = ({
                       <label className="block text-[11px] text-slate-500 mb-0.5">
                         Kcal
                       </label>
-                      <input
-                        type="number"
+                      <NumericTextInput
                         min={0}
                         max={5000}
                         value={dish.calories}
-                        onChange={(e) => {
+                        onCommit={(n) => {
                           const next = [...cms.gallery];
-                          next[idx] = {
-                            ...dish,
-                            calories: Number(e.target.value) || 0,
-                          };
+                          next[idx] = { ...dish, calories: n };
                           setCms({ ...cms, gallery: next });
                         }}
                         className="w-full min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 text-xs tabular-nums"
@@ -361,17 +358,14 @@ export const AdminLandingCmsTab: React.FC<AdminLandingCmsTabProps> = ({
                       <label className="block text-[11px] text-slate-500 mb-0.5">
                         Đạm (g)
                       </label>
-                      <input
-                        type="number"
+                      <NumericTextInput
                         min={0}
                         max={400}
+                        decimal
                         value={dish.protein}
-                        onChange={(e) => {
+                        onCommit={(n) => {
                           const next = [...cms.gallery];
-                          next[idx] = {
-                            ...dish,
-                            protein: Number(e.target.value) || 0,
-                          };
+                          next[idx] = { ...dish, protein: n };
                           setCms({ ...cms, gallery: next });
                         }}
                         className="w-full min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 text-xs tabular-nums"
@@ -381,17 +375,14 @@ export const AdminLandingCmsTab: React.FC<AdminLandingCmsTabProps> = ({
                       <label className="block text-[11px] text-slate-500 mb-0.5">
                         Bột (g)
                       </label>
-                      <input
-                        type="number"
+                      <NumericTextInput
                         min={0}
                         max={600}
+                        decimal
                         value={dish.carbs}
-                        onChange={(e) => {
+                        onCommit={(n) => {
                           const next = [...cms.gallery];
-                          next[idx] = {
-                            ...dish,
-                            carbs: Number(e.target.value) || 0,
-                          };
+                          next[idx] = { ...dish, carbs: n };
                           setCms({ ...cms, gallery: next });
                         }}
                         className="w-full min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 text-xs tabular-nums"
@@ -401,17 +392,14 @@ export const AdminLandingCmsTab: React.FC<AdminLandingCmsTabProps> = ({
                       <label className="block text-[11px] text-slate-500 mb-0.5">
                         Béo (g)
                       </label>
-                      <input
-                        type="number"
+                      <NumericTextInput
                         min={0}
                         max={300}
+                        decimal
                         value={dish.fat}
-                        onChange={(e) => {
+                        onCommit={(n) => {
                           const next = [...cms.gallery];
-                          next[idx] = {
-                            ...dish,
-                            fat: Number(e.target.value) || 0,
-                          };
+                          next[idx] = { ...dish, fat: n };
                           setCms({ ...cms, gallery: next });
                         }}
                         className="w-full min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-2.5 text-xs tabular-nums"

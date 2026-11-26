@@ -50,6 +50,35 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
   const [manualCarb, setManualCarb] = useState<number>(0);
   const [manualFat, setManualFat] = useState<number>(0);
 
+  // Raw text mirrors for the numeric fields: a number-state controlled input
+  // snaps back the moment it is emptied, so it can never be cleared to retype.
+  // Each mirror follows programmatic rescaling unless that field is focused.
+  const [gramsText, setGramsText] = useState<string>(String(grams));
+  const [calText, setCalText] = useState<string>(String(manualCal));
+  const [proText, setProText] = useState<string>(String(manualPro));
+  const [carbText, setCarbText] = useState<string>(String(manualCarb));
+  const [fatText, setFatText] = useState<string>(String(manualFat));
+  const gramsRef = useRef<HTMLInputElement>(null);
+  const calRef = useRef<HTMLInputElement>(null);
+  const proRef = useRef<HTMLInputElement>(null);
+  const carbRef = useRef<HTMLInputElement>(null);
+  const fatRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (document.activeElement !== gramsRef.current) setGramsText(String(grams));
+  }, [grams]);
+  useEffect(() => {
+    if (document.activeElement !== calRef.current) setCalText(String(manualCal));
+  }, [manualCal]);
+  useEffect(() => {
+    if (document.activeElement !== proRef.current) setProText(String(manualPro));
+  }, [manualPro]);
+  useEffect(() => {
+    if (document.activeElement !== carbRef.current) setCarbText(String(manualCarb));
+  }, [manualCarb]);
+  useEffect(() => {
+    if (document.activeElement !== fatRef.current) setFatText(String(manualFat));
+  }, [manualFat]);
+
   const stopCamera = () => {
     if (controlsRef.current) {
       controlsRef.current.stop();
@@ -316,11 +345,25 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
                   Khẩu phần (gam)
                 </label>
                 <input
+                  ref={gramsRef}
                   type="number"
+                  inputMode="numeric"
                   min={5}
                   max={2000}
-                  value={grams}
-                  onChange={(e) => handleGramsChange(Number(e.target.value) || 0)}
+                  value={gramsText}
+                  onChange={(e) => {
+                    setGramsText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) {
+                      handleGramsChange(n);
+                    }
+                  }}
+                  onBlur={() => {
+                    const n = Number(gramsText);
+                    if (gramsText.trim() === '' || !Number.isFinite(n)) {
+                      setGramsText(String(grams));
+                    }
+                  }}
                   className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                 />
               </div>
@@ -332,11 +375,21 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
                   Calo
                 </label>
                 <input
+                  ref={calRef}
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   max={4000}
-                  value={manualCal}
-                  onChange={(e) => setManualCal(Number(e.target.value))}
+                  value={calText}
+                  onChange={(e) => {
+                    setCalText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) setManualCal(n);
+                  }}
+                  onBlur={() => {
+                    const n = Number(calText);
+                    if (calText.trim() === '' || !Number.isFinite(n)) setCalText(String(manualCal));
+                  }}
                   className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                 />
               </div>
@@ -345,11 +398,21 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
                   Đạm (g)
                 </label>
                 <input
+                  ref={proRef}
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   max={400}
-                  value={manualPro}
-                  onChange={(e) => setManualPro(Number(e.target.value))}
+                  value={proText}
+                  onChange={(e) => {
+                    setProText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) setManualPro(n);
+                  }}
+                  onBlur={() => {
+                    const n = Number(proText);
+                    if (proText.trim() === '' || !Number.isFinite(n)) setProText(String(manualPro));
+                  }}
                   className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                 />
               </div>
@@ -358,11 +421,21 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
                   Bột (g)
                 </label>
                 <input
+                  ref={carbRef}
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   max={600}
-                  value={manualCarb}
-                  onChange={(e) => setManualCarb(Number(e.target.value))}
+                  value={carbText}
+                  onChange={(e) => {
+                    setCarbText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) setManualCarb(n);
+                  }}
+                  onBlur={() => {
+                    const n = Number(carbText);
+                    if (carbText.trim() === '' || !Number.isFinite(n)) setCarbText(String(manualCarb));
+                  }}
                   className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                 />
               </div>
@@ -371,11 +444,21 @@ export const BarcodeScannerPanel: React.FC<BarcodeScannerPanelProps> = ({
                   Béo (g)
                 </label>
                 <input
+                  ref={fatRef}
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   max={300}
-                  value={manualFat}
-                  onChange={(e) => setManualFat(Number(e.target.value))}
+                  value={fatText}
+                  onChange={(e) => {
+                    setFatText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (e.target.value.trim() !== '' && Number.isFinite(n)) setManualFat(n);
+                  }}
+                  onBlur={() => {
+                    const n = Number(fatText);
+                    if (fatText.trim() === '' || !Number.isFinite(n)) setFatText(String(manualFat));
+                  }}
                   className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F3F5F9] dark:bg-slate-800 px-3 font-display text-xl font-bold tabular-nums"
                 />
               </div>
