@@ -895,6 +895,35 @@ export default function App() {
     });
   };
 
+  const handleUpdateMealServings = async (
+    mealId: string,
+    nextServings: number
+  ) => {
+    if (!Number.isFinite(nextServings)) return;
+    const clamped = Math.round(
+      Math.max(0.1, Math.min(20, nextServings)) * 100
+    ) / 100;
+    const nextMeals = todayLog.meals.map((m) => {
+      if (m.id !== mealId || !(m.servings > 0) || m.servings === clamped) {
+        return m;
+      }
+      const ratio = clamped / m.servings;
+      return {
+        ...m,
+        servings: clamped,
+        calories: Math.round(m.calories * ratio),
+        protein: Math.round(m.protein * ratio),
+        carbs: Math.round(m.carbs * ratio),
+        fat: Math.round(m.fat * ratio),
+      };
+    });
+    await persistDailyLog({
+      ...todayLog,
+      uid: currentUid,
+      meals: nextMeals,
+    });
+  };
+
   // Workout Logging Handlers (MET-based)
   const handleLogWorkout = async (workout: {
     exercise: WorkoutExercise;
@@ -1664,6 +1693,7 @@ export default function App() {
                 onAddWater={handleAddWater}
                 onSaveWeight={(w) => handleSaveWeight(w, todayKey)}
                 onRemoveMeal={handleRemoveMeal}
+                onUpdateMealServings={handleUpdateMealServings}
                 onRemoveWorkout={handleRemoveWorkout}
                 onNavigateTab={handleSelectNavTab}
                 onOpenWorkoutLogger={() => {

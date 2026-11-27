@@ -38,6 +38,7 @@ import {
   getPastDateKeys,
 } from '../utils/nutrition';
 import { FoodThumbnail } from './FoodThumbnail';
+import { NumericTextInput } from './NumericTextInput';
 
 interface DashboardTodayProps {
   profile: UserProfile;
@@ -49,6 +50,7 @@ interface DashboardTodayProps {
   onAddWater: (deltaMl: number) => void;
   onSaveWeight: (weightKg: number) => void;
   onRemoveMeal: (mealId: string) => void;
+  onUpdateMealServings: (mealId: string, servings: number) => void;
   onRemoveWorkout: (workoutId: string) => void;
   onNavigateTab: (tab: ActiveTab) => void;
   onOpenWorkoutLogger: () => void;
@@ -64,6 +66,7 @@ export const DashboardToday: React.FC<DashboardTodayProps> = ({
   onAddWater,
   onSaveWeight,
   onRemoveMeal,
+  onUpdateMealServings,
   onRemoveWorkout,
   onNavigateTab,
   onOpenWorkoutLogger,
@@ -451,9 +454,52 @@ export const DashboardToday: React.FC<DashboardTodayProps> = ({
                         <FoodThumbnail src={imgSrc} alt={meal.name} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs text-slate-500 dark:text-slate-400">
-                          {MEAL_TYPE_LABELS[meal.mealType]} · {meal.servings}x phần
-                          {meal.isEstimate && ' · Ước tính'}
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
+                          <span>
+                            {MEAL_TYPE_LABELS[meal.mealType]} ·
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              aria-label={`Giảm khẩu phần ${meal.name}`}
+                              onClick={() =>
+                                onUpdateMealServings(
+                                  meal.id,
+                                  meal.servings - 0.5
+                                )
+                              }
+                              className="w-6 h-6 flex items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-[#FF4D3D] hover:border-[#FF4D3D]/50 transition-colors"
+                            >
+                              <Minus className="w-3 h-3" />
+                            </button>
+                            <NumericTextInput
+                              value={meal.servings}
+                              onCommit={(n) =>
+                                onUpdateMealServings(meal.id, n)
+                              }
+                              min={0.1}
+                              max={20}
+                              step={0.5}
+                              decimal
+                              ariaLabel={`Khẩu phần ${meal.name} (phần)`}
+                              className="w-12 h-6 rounded-md border border-slate-200 dark:border-slate-700 bg-transparent text-center text-xs tabular-nums text-slate-600 dark:text-slate-300 outline-none focus:border-[#FF4D3D]/60"
+                            />
+                            <button
+                              type="button"
+                              aria-label={`Tăng khẩu phần ${meal.name}`}
+                              onClick={() =>
+                                onUpdateMealServings(
+                                  meal.id,
+                                  meal.servings + 0.5
+                                )
+                              }
+                              className="w-6 h-6 flex items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-[#FF4D3D] hover:border-[#FF4D3D]/50 transition-colors"
+                            >
+                              <Plus className="w-3 h-3" />
+                            </button>
+                            <span>x phần</span>
+                          </span>
+                          {meal.isEstimate && <span>· Ước tính</span>}
                         </div>
                         <div className="text-sm font-semibold text-[#14213D] dark:text-white truncate">
                           {meal.name}
